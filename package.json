@@ -9,6 +9,7 @@
     "@mui/material": "^5.6.2",
     "@mui/x-data-grid": "^5.10.0",
     "@next/eslint-plugin-next": "^12.2.5",
+    "@supabase/supabase-js": "^2.109.0",
     "@types/node": "^17.0.25",
     "@types/react": "^18.0.5",
     "@types/react-dom": "^18.0.1",
@@ -41,6 +42,10 @@
     "posttest": "npm run lint"
   },
   "xo": {
+    "ignores": [
+      "out/**",
+      ".next/**"
+    ],
     "extends": [
       "xo-react",
       "plugin:@next/next/core-web-vitals"
@@ -56,6 +61,38 @@
           "tsx": "never"
         }
       ]
-    }
+    },
+    "overrides": [
+      {
+        "files": [
+          "**/*.ts",
+          "**/*.tsx"
+        ],
+        "rules": {
+          "@typescript-eslint/ban-types": [
+            "error",
+            {
+              "extendDefaults": true,
+              "types": {
+                "null": false
+              }
+            }
+          ],
+          "@typescript-eslint/naming-convention": [
+            "error",
+            {
+              "selector": "variable",
+              "format": [
+                "strictCamelCase"
+              ]
+            },
+            {
+              "selector": "objectLiteralProperty",
+              "format": null
+            }
+          ]
+        }
+      }
+    ]
   }
 }
